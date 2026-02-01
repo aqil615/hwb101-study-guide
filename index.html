@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HWB 101 – Health & Wellbeing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0e1a;--bg2:#111827;--bg3:#1a2234;--bg4:#222d42;--t1:#f1f5f9;--t2:#cbd5e1;--t3:#94a3b8;--t4:#64748b;--border:rgba(148,163,184,.13);--accent:#38bdf8;--r:14px}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--t2);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+input,button,select,textarea{font-family:inherit}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+
+.nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav-brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.nav-brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#f4a261,#e9c46a,#2a9d8f);display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-brand .brand-text{font-size:14px;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif}
+.nav-brand .brand-sub{font-size:9px;color:var(--t4);letter-spacing:1px;text-transform:uppercase}
+.nav-tabs{display:flex;gap:3px;background:var(--bg2);padding:3px;border-radius:9px;flex-wrap:wrap;justify-content:center}
+.nav-tab{padding:6px 12px;border:none;background:transparent;color:var(--t3);font-size:11.5px;font-weight:500;border-radius:6px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-tab:hover{color:var(--t1);background:var(--bg3)}
+.nav-tab.active{background:var(--bg3);color:var(--t1);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+
+.hero{text-align:center;padding:44px 20px 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 50%,rgba(46,213,115,.06),transparent 70%),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(56,189,248,.07),transparent 70%),radial-gradient(ellipse 50% 50% at 50% 0%,rgba(244,162,97,.05),transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.hero .tag{display:inline-block;padding:4px 13px;border-radius:20px;background:var(--bg2);border:1px solid var(--border);font-size:10px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,36px);font-weight:800;background:linear-gradient(135deg,#f4a261 0%,#e9c46a 40%,#2a9d8f 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15;margin-bottom:8px}
+.hero p{color:var(--t4);font-size:13px;max-width:460px;margin:0 auto;line-height:1.6}
+
+.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:0 16px 28px;max-width:900px;margin:0 auto}
+.week-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px 8px 14px;cursor:pointer;text-align:center;transition:all .2s;position:relative;overflow:hidden}
+.week-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--wc);opacity:0;transition:opacity .2s}
+.week-card:hover{border-color:var(--wc);background:var(--bg3)}
+.week-card:hover::before,.week-card.active::before{opacity:1}
+.week-card.active{border-color:var(--wc);background:linear-gradient(180deg,color-mix(in srgb,var(--wc) 8%,var(--bg2)),var(--bg2));box-shadow:0 4px 20px color-mix(in srgb,var(--wc) 15%,transparent)}
+.week-card .wc-icon{font-size:26px;margin-bottom:6px}
+.week-card .wc-label{font-size:10px;font-weight:600;color:var(--wc);letter-spacing:.6px;margin-bottom:3px}
+.week-card .wc-title{font-size:10px;color:var(--t4);line-height:1.3}
+
+.panel{max-width:800px;margin:0 auto;padding:0 16px 44px}
+.panel-header{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:var(--r);margin-bottom:18px;border:1px solid color-mix(in srgb,var(--ph) 25%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--ph) 10%,var(--bg2)),var(--bg2))}
+.panel-header .ph-icon{font-size:32px;flex-shrink:0}
+.panel-header .ph-label{font-size:9px;font-weight:600;color:var(--ph);letter-spacing:1.8px;text-transform:uppercase}
+.panel-header .ph-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--t1);margin-top:2px}
+
+.acc{margin-bottom:7px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);overflow:hidden;transition:border-color .2s,background .2s}
+.acc.open{border-color:color-mix(in srgb,var(--ac) 35%,transparent);background:var(--bg3)}
+.acc-head{width:100%;background:none;border:none;padding:13px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.acc-head .ah-left{display:flex;align-items:center;gap:10px}
+.acc-head .ah-num{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:color-mix(in srgb,var(--ac) 18%,transparent);border:1.5px solid var(--ac);color:var(--ac)}
+.acc-head .ah-title{font-size:13px;font-weight:600;color:var(--t3);transition:color .2s}
+.acc.open .ah-title{color:var(--t1)}
+.acc-head .ah-arrow{font-size:9px;color:var(--ac);transition:transform .25s;flex-shrink:0}
+.acc.open .ah-arrow{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.acc.open .acc-body{max-height:2600px}
+.acc-inner{padding:2px 16px 16px;border-top:1px solid color-mix(in srgb,var(--ac) 12%,transparent)}
+.acc-inner p{font-size:12.5px;color:var(--t2);line-height:1.75;margin-top:10px}
+.acc-inner .bullet{margin-top:8px}
+.acc-inner .bullet-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.acc-inner .bullet-dot{color:var(--ac);flex-shrink:0;margin-top:4px;font-size:6px}
+.acc-inner .bullet-txt{font-size:12.5px;color:var(--t2);line-height:1.6}
+.acc-inner .bullet-txt strong{color:var(--t1)}
+.acc-inner .bullet-txt .sep{color:var(--t4);margin:0 3px}
+
+.empty{text-align:center;padding:70px 20px;color:var(--t4)}
+.empty .e-icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.empty p{font-size:14px}
+
+/* VIDEOS PAGE */
+.sec-wrap{max-width:780px;margin:0 auto;padding:0 16px 50px}
+.sec-header{text-align:center;padding:36px 20px 28px}
+.sec-header .tag{display:inline-block;padding:4px 13px;border-radius:20px;background:var(--bg2);border:1px solid var(--border);font-size:10px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.sec-header h2{font-family:'Syne',sans-serif;font-size:clamp(20px,4vw,28px);font-weight:700;color:var(--t1);margin-bottom:6px}
+.sec-header p{font-size:12.5px;color:var(--t4);max-width:440px;margin:0 auto;line-height:1.6}
+
+.vid-block{margin-bottom:18px;border-radius:var(--r);border:1px solid var(--border);background:var(--bg2);overflow:hidden}
+.vid-block-head{padding:14px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--bg3);transition:background .2s}
+.vid-block-head:hover{background:var(--bg4)}
+.vid-block-head .vbh-icon{font-size:22px;flex-shrink:0}
+.vid-block-head .vbh-info{flex:1;min-width:0}
+.vid-block-head .vbh-info .vbh-week{font-size:9px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
+.vid-block-head .vbh-info .vbh-title{font-size:14px;font-weight:600;color:var(--t1);font-family:'Syne',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vid-block-head .vbh-arrow{margin-left:auto;font-size:10px;color:var(--t4);transition:transform .25s;flex-shrink:0}
+.vid-block.open .vbh-arrow{transform:rotate(180deg)}
+.vid-block-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.vid-block.open .vid-block-body{max-height:4000px}
+
+.vid-card{margin:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);padding:14px 15px}
+.vid-card .vc-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.vid-card .vc-num{width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vid-card .vc-meta{flex:1;min-width:0}
+.vid-card .vc-title{font-size:13px;font-weight:600;color:var(--t1);line-height:1.4}
+.vid-card .vc-link{margin-top:3px}
+.vid-card .vc-link a{font-size:10px;color:#38bdf8;text-decoration:none;word-break:break-all}
+.vid-card .vc-link a:hover{text-decoration:underline}
+.vid-card .vc-summary{font-size:12px;color:var(--t2);line-height:1.75;margin-bottom:10px;margin-top:6px}
+.vid-card .vc-keypoints .kp-label{font-size:9px;font-weight:600;color:var(--t4);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.vid-card .kp-row{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px}
+.vid-card .kp-dot{width:5px;height:5px;border-radius:50%;background:#38bdf8;flex-shrink:0;margin-top:5px}
+.vid-card .kp-txt{font-size:11.5px;color:var(--t3);line-height:1.5}
+.vid-card .kp-txt strong{color:var(--t1)}
+
+/* MINI QUIZ */
+.mini-quiz-wrap{margin:16px 14px 18px;border-radius:10px;border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.04);padding:16px}
+.mq-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.mq-head .mq-icon{font-size:16px}
+.mq-head .mq-title{font-size:12px;font-weight:600;color:#38bdf8;font-family:'Syne',sans-serif}
+.mq-head .mq-score{margin-left:auto;font-size:10.5px;color:var(--t4)}
+.mq-head .mq-score strong{color:#2dd4bf}
+.mq-q{font-size:12.5px;color:var(--t1);margin-bottom:8px;font-weight:500;line-height:1.55}
+.mq-qnum{font-size:10px;color:var(--t4);margin-bottom:4px;font-weight:600}
+.mq-opts{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.mq-opt{padding:7px 10px;border-radius:7px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;font-size:11.5px;color:var(--t2);transition:all .15s;display:flex;align-items:center;gap:7px}
+.mq-opt:hover{border-color:var(--bg4);background:var(--bg3)}
+.mq-opt.sel{border-color:#38bdf8;background:rgba(56,189,248,.1);color:var(--t1)}
+.mq-opt.correct{border-color:#2dd4bf;background:rgba(45,212,191,.1);color:#2dd4bf}
+.mq-opt.wrong{border-color:#f87171;background:rgba(248,113,113,.1);color:#f87171}
+.mq-opt .mo-letter{font-size:10px;font-weight:700;color:var(--t4);flex-shrink:0;width:16px}
+.mq-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{padding:8px 18px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px;font-family:'DM Sans',sans-serif}
+.btn-sm{padding:5px 11px;font-size:10.5px;border-radius:6px}
+.btn-outline{background:var(--bg2);border:1px solid var(--border);color:var(--t2)}
+.btn-outline:hover{border-color:var(--bg4);background:var(--bg3);color:var(--t1)}
+.btn-primary{background:linear-gradient(135deg,#2a9d8f,#38bdf8);color:#fff;box-shadow:0 3px 12px rgba(56,189,248,.25)}
+.btn-primary:hover{box-shadow:0 4px 18px rgba(56,189,248,.4);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-red{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;box-shadow:0 3px 12px rgba(239,68,68,.2)}
+.btn-red:hover{box-shadow:0 4px 18px rgba(239,68,68,.35);transform:translateY(-1px)}
+
+/* QUIZ SHARED */
+.quiz-wrap{max-width:760px;margin:0 auto;padding:0 16px 50px}
+.quiz-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.quiz-stat{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:9px 16px;text-align:center;flex:1;min-width:90px;max-width:140px}
+.quiz-stat .qs-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--t1)}
+.quiz-stat .qs-label{font-size:9px;color:var(--t4);letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+.quiz-progress-wrap{margin-bottom:20px}
+.quiz-progress-bar{height:4px;border-radius:3px;background:var(--bg3);overflow:hidden}
+.quiz-progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#2a9d8f,#38bdf8);transition:width .3s}
+.quiz-progress-fill.red{background:linear-gradient(90deg,#ef4444,#f97316)}
+.quiz-progress-label{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--t4)}
+
+.q-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px 18px 16px;margin-bottom:12px;transition:border-color .2s}
+.q-card:hover{border-color:var(--bg4)}
+.q-card .q-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.q-card .q-num{background:linear-gradient(135deg,#2a9d8f,#38bdf8);color:#fff;font-size:10px;font-weight:700;width:26px;height:26px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.q-card .q-num.red{background:linear-gradient(135deg,#ef4444,#f97316)}
+.q-card .q-txt{font-size:13px;color:var(--t1);line-height:1.55;font-weight:500}
+.q-card .q-topic{font-size:9px;color:var(--t4);margin-top:3px;letter-spacing:.5px}
+.q-options{display:flex;flex-direction:column;gap:6px}
+.q-opt{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);cursor:pointer;transition:all .15s}
+.q-opt:hover{border-color:var(--bg4);background:var(--bg3)}
+.q-opt.selected{border-color:#38bdf8;background:rgba(56,189,248,.08)}
+.q-opt.selected .opt-circle{background:#38bdf8;border-color:#38bdf8}
+.q-opt.selected .opt-circle::after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:50%;left:50%;transform:translate(-50%,-50%)}
+.q-opt .opt-circle{width:18px;height:18px;border-radius:50%;border:2px solid var(--bg4);flex-shrink:0;margin-top:1px;position:relative;transition:all .15s;background:transparent}
+.q-opt .opt-label{font-size:12px;color:var(--t2);line-height:1.5}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px;flex-wrap:wrap;gap:8px}
+
+/* RESULTS */
+.results-wrap{max-width:720px;margin:0 auto;padding:0 16px 50px}
+.results-hero{text-align:center;padding:36px 20px 24px}
+.results-hero .res-circle{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.results-hero .res-circle .res-bg{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--res-color) var(--res-pct),var(--bg3) var(--res-pct));padding:5px}
+.results-hero .res-circle .res-bg::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg2)}
+.results-hero .res-circle .res-inner{position:relative;z-index:1;text-align:center}
+.results-hero .res-circle .res-inner .res-pct-txt{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t1)}
+.results-hero .res-circle .res-inner .res-label{font-size:9px;color:var(--t4);letter-spacing:1px;text-transform:uppercase}
+.results-hero h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.results-hero p{font-size:12.5px;color:var(--t4);max-width:380px;margin:0 auto;line-height:1.6}
+.res-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.res-stat{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:12px 20px;text-align:center;min-width:100px}
+.res-stat .rs-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700}
+.res-stat .rs-label{font-size:9px;color:var(--t4);letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+.res-stat.correct .rs-val{color:#2dd4bf}.res-stat.wrong .rs-val{color:#f87171}.res-stat.total .rs-val{color:var(--t1)}
+.res-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:8px}
+.res-item .ri-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.res-item .ri-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:1px;white-space:nowrap}
+.res-item .ri-badge.correct{background:rgba(45,212,191,.12);color:#2dd4bf}
+.res-item .ri-badge.wrong{background:rgba(248,113,113,.12);color:#f87171}
+.res-item .ri-q{font-size:12px;color:var(--t1);line-height:1.5;font-weight:500}
+.res-item .ri-answers{display:flex;flex-direction:column;gap:4px}
+.res-item .ri-ans{font-size:11px;padding:5px 9px;border-radius:5px;display:flex;align-items:center;gap:6px}
+.res-item .ri-ans .ra-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.res-item .ri-ans.correct-ans{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2)}
+.res-item .ri-ans.wrong-pick{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2)}
+.ra-dot.green{background:#2dd4bf}.ra-dot.red{background:#f87171}.ra-dot.grey{background:var(--bg4)}
+.res-actions{text-align:center;margin-top:28px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ANSWER KEY */
+.key-wrap{max-width:760px;margin:0 auto;padding:0 16px 50px}
+.key-header{text-align:center;padding:36px 20px 24px}
+.key-header h2{font-family:'Syne',sans-serif;font-size:clamp(20px,4vw,26px);font-weight:700;color:var(--t1);margin-bottom:6px}
+.key-header p{font-size:12.5px;color:var(--t4);max-width:440px;margin:0 auto;line-height:1.6}
+.key-section-title{font-size:10px;font-weight:600;color:var(--t4);letter-spacing:1.2px;text-transform:uppercase;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.key-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.key-card{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:9px 11px;display:flex;align-items:center;gap:9px;transition:border-color .18s}
+.key-card:hover{border-color:var(--bg4)}
+.key-card .kc-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--t4);width:22px;flex-shrink:0;text-align:right}
+.key-card .kc-ans{font-size:10px;font-weight:600;width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,#2a9d8f,#38bdf8);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif}
+.key-card .kc-ans.red{background:linear-gradient(135deg,#ef4444,#f97316)}
+.key-card .kc-txt{font-size:10.5px;color:var(--t2);line-height:1.35;flex:1}
+
+/* KEY TABS inside answer page */
+.key-tabs{display:flex;gap:4px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.key-tab{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--t3);font-size:11px;cursor:pointer;transition:all .2s}
+.key-tab:hover{border-color:var(--bg4);color:var(--t1)}
+.key-tab.active{border-color:#38bdf8;background:rgba(56,189,248,.08);color:#38bdf8}
+.key-tab.active.red-tab{border-color:#f97316;background:rgba(249,115,22,.08);color:#f97316}
+
+@media(max-width:560px){
+  .nav{padding:8px 10px}
+  .nav-tab{padding:5px 9px;font-size:10.5px}
+  .week-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;padding:0 8px}
+  .panel,.sec-wrap,.quiz-wrap,.key-wrap,.results-wrap{padding-left:8px;padding-right:8px}
+  .key-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-brand"><div class="logo">📖</div><div><div class="brand-text">HWB 101</div><div class="brand-sub">Study Guide</div></div></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('study')">📚 Study</button>
+    <button class="nav-tab" onclick="switchPage('videos')">🎥 Videos</button>
+    <button class="nav-tab" onclick="switchPage('quiz')">📝 Quiz</button>
+    <button class="nav-tab" onclick="switchPage('exam')">📋 Final Exam</button>
+    <button class="nav-tab" onclick=\"switchPage(\x27answers\x27)\">🔑 Answers</button>
+  </div>
+</nav>
+<div id="page-study"></div>
+<div id="page-videos" style="display:none"></div>
+<div id="page-quiz" style="display:none"></div>
+<div id="page-exam" style="display:none"></div>
+<div id="page-answers" style="display:none"></div>
+<script>
+const weeks=[{"id":1,"title":"Health & Wellbeing Basics","weekLabel":"Week 1","color":"#e63946","icon":"🩺","sections":[{"heading":"What is Health?","content":"The World Health Organization (WHO) defines health as \"a state of complete physical, mental, and social well-being — not merely the absence of disease or infirmity.\" In simple terms, being healthy isn't just about not being sick. It's about your body, mind, and social life all working well together. Health is also dynamic, meaning it changes based on your daily habits and your environment."},{"heading":"What is Wellbeing?","content":"Wellbeing is a bigger concept than health. It's about how you feel about your life overall — can you thrive physically, emotionally, and socially? It includes life satisfaction and positive mental health. Wellbeing can be subjective (how you personally feel) or objective (things that can be measured, like income or sleep hours)."},{"heading":"The 3 Dimensions of Health","content":"Think of health as a triangle with three sides:\n\n• Physical Health — Your body is working properly and you're free from illness or injury.\n• Mental Health — You can handle stress, have good self-esteem, and are emotionally resilient.\n• Social Health — You can build and maintain good relationships and feel connected to others.\n\nAll three must be in balance for true health."},{"heading":"Determinants of Health (What Shapes Your Health?)","content":"Several factors determine how healthy you are:\n\n• Biological — Genetics, age, sex, family history. These are things you can't change.\n• Behavioral/Lifestyle — Diet, exercise, smoking, alcohol, sleep. These are modifiable — you can change them.\n• Environmental — Air quality, water, housing, pollution.\n• Cultural & Political — Cultural beliefs affect what you eat and whether you seek medical help.\n• Social Determinants — Where you were born, where you live, your education, your income."},{"heading":"Types of Wellbeing","content":"Wellbeing isn't just one thing — it has many layers:\n\n• Emotional — Feeling happy, satisfied, and able to manage stress.\n• Social — Having meaningful relationships and feeling like you belong.\n• Occupational/Financial — Feeling secure about your money and work.\n• Environmental — Living in a healthy, sustainable place.\n• Spiritual — Having a sense of meaning and purpose in life."},{"heading":"The Wellness Continuum","content":"Think of wellness as a spectrum: on one end is premature death, then illness, then a neutral point, and on the far end is optimal wellness. The goal is to move yourself toward the wellness end by making proactive, healthy choices every day. Wellness is an active process — it requires awareness and consistent effort."}]},{"id":2,"title":"Balanced Diet & Nutrition","weekLabel":"Week 2","color":"#2a9d8f","icon":"🥗","sections":[{"heading":"What is a Balanced Diet?","content":"A balanced diet gives your body all the essential nutrients it needs — carbohydrates, proteins, fats, vitamins, minerals, and water — in the right amounts. The key formula is: Balance = Quantity + Quality + Variety."},{"heading":"6 Principles of a Balanced Diet","content":"• Adequacy — Eat enough to meet your body's energy and nutrient needs.\n• Balance — Eat the right proportion of foods from each food group.\n• Calorie Control — Keep energy intake equal to energy expenditure.\n• Nutrient Density — Choose foods that pack the most nutrients per calorie.\n• Moderation — Don't overdo salt, sugar, or unhealthy fats.\n• Variety — Eat different foods so you cover all your nutritional bases."},{"heading":"What is Nutrition?","content":"Nutrition is the science of how food affects your health and performance. Good nutrition supplies your body with essential nutrients for healthy functioning. Foods can be classified by nutrient density: high-nutrient density foods (fruits, vegetables, lean meats) vs. low-nutrient density foods (chips and candy — \"junk food\")."},{"heading":"Macronutrients — The Big Three","content":"Macronutrients are nutrients your body needs in large amounts:\n\n• Carbohydrates — Your primary energy source. Should make up 45–65% of daily calories.\n• Proteins — Essential for building and repairing tissues, muscles, and enzymes.\n• Fats — Needed for hormone production, nutrient absorption, and cell function."},{"heading":"Carbohydrates: Simple vs. Complex","content":"• Simple Carbs (Sugars) — Found in table sugar, honey, fruit, milk. Digest quickly, cause rapid blood sugar spike.\n• Complex Carbs (Starches & Fiber) — Found in whole grains, legumes, vegetables. Digest slowly, give steady energy.\n\nFiber types:\n• Soluble Fiber — Dissolves in water. Found in oats, apples, legumes. Lowers cholesterol.\n• Insoluble Fiber — Doesn't dissolve. Found in whole grains, vegetables, nuts. Prevents constipation."},{"heading":"Glycemic Index (GI)","content":"The Glycemic Index measures how quickly a carb-containing food raises blood sugar.\n\n• Low GI foods (oats, beans) — Release glucose slowly → stable energy.\n• High GI foods (white bread, sugary snacks) — Cause rapid blood sugar spikes → energy crashes."},{"heading":"Common Carb Myths — Busted!","content":"• \"Carbs make you fat\" — Not true. Excess calories from any source cause weight gain.\n• \"All carbs are unhealthy\" — Complex carbs like whole grains are very healthy.\n• \"Cutting carbs is the only way to lose weight\" — Balance and moderation work better.\n• \"Avoid carbs at night\" — Meal timing matters less than overall intake.\n• \"Carbs cause diabetes\" — It's more about the type and amount.\n• \"Fruit is bad because of sugar\" — Fruit is packed with fiber, vitamins, and antioxidants."}]},{"id":8,"title":"Body Composition & BMI","weekLabel":"Week 8","color":"#457b9d","icon":"📏","sections":[{"heading":"What is Body Composition?","content":"Your body is made up of two main components:\n\n• Fat Mass (% Body Fat) — Total fat including essential fat (hormones, brain) and storage fat.\n• Lean Body Mass — Everything that isn't fat: muscles, bones, organs, water.\n\nBody composition is a better indicator of health than weight alone."},{"heading":"Body Mass Index (BMI)","content":"BMI is the most common way to estimate health risk based on size.\n\nFormula: BMI = Weight (kg) ÷ Height (m²)\n\nLimitation: BMI doesn't tell the difference between fat and muscle."},{"heading":"BMI Categories","content":"• Below 18.5 — Underweight\n• 18.5–21.99 — Acceptable (low risk)\n• 22.0–24.99 — Acceptable (very low risk)\n• 25.0–29.99 — Overweight\n• 30.0–34.99 — Obesity Class I\n• 35.0–39.99 — Obesity Class II\n• 40.0+ — Obesity Class III"},{"heading":"Waist Circumference — Why It Matters","content":"Where your fat is stored matters more than how much fat you have.\n\n• Android Obesity (\"Apple Shape\") — Fat around trunk/belly. Increases risk of heart disease, diabetes, hypertension, stroke.\n• Gynoid Obesity (\"Pear Shape\") — Fat around hips/thighs. Lower health risk.\n\nWaist Circumference thresholds:\n• Men: <35.5 in = Low risk | 35.5–40 in = Moderate | >40 in = High\n• Women: <32.5 in = Low risk | 32.5–35 in = Moderate | >35 in = High"},{"heading":"Waist-to-Hip Ratio (WHR)","content":"Calculated by dividing waist circumference by hip circumference. A higher ratio means more belly fat, signaling greater health risk."}]},{"id":9,"title":"Somatotypes & Physical Activity","weekLabel":"Week 9","color":"#c77dff","icon":"🏃","sections":[{"heading":"Is Your Body Shape Fixed Forever?","content":"A common myth is that your body shape is permanent. In reality, your body is dynamic and highly adaptable. Diet, physical activity, hormones, sleep, and stress all reshape your body over time."},{"heading":"Somatotypes — What Are They?","content":"Somatotypes are a historical way of classifying body builds:\n\n• Ectomorph — Naturally thin, narrow shoulders/hips, low fat storage.\n• Mesomorph — Muscular and athletic build, broad shoulders.\n• Endomorph — Rounder body type, stores fat more easily.\n\nMost people are a blend of two types. These are descriptive labels — NOT a diagnosis."},{"heading":"What Does Modern Science Say?","content":"Modern science has moved beyond somatotypes because they are not fixed. Body type changes based on diet, physical activity, hormones, sleep, and stress. Scientists now prefer body fat %, fat distribution patterns, and metabolic health markers. The shift is from \"body type\" to \"body function.\""},{"heading":"What is Physical Activity?","content":"Physical activity is any movement requiring energy:\n\n• Everyday activities — Walking, climbing stairs, gardening.\n• Recreational — Cycling, dancing, playing sports.\n• Structured exercise — Yoga, aerobics, strength training.\n\nAny movement counts — you don't have to be in a gym."},{"heading":"Benefits of Physical Activity","content":"• Heart & Lungs — Strengthens heart, improves lung capacity.\n• Chronic Disease Prevention — Regulates blood sugar, lowers blood pressure, prevents obesity.\n• Bone Health — Weight-bearing activities reduce osteoporosis risk.\n• Muscle Strength — Builds mass and endurance.\n• Immune Function — Improves circulation of immune cells.\n• Weight Management — Fat loss while preserving lean muscle."},{"heading":"Heart Rate & Fitness — The Connection","content":"Heart rate is one of the best indicators of fitness:\n\n• During exercise, heart rate rises to pump oxygen-rich blood to muscles.\n• A fit cardiovascular system adapts and recovers quickly.\n• Regular exercise strengthens the heart, reduces resting heart rate, lowers blood pressure.\n\nNormal resting heart rate: 60–100 BPM. Athletes: 40–60 BPM."},{"heading":"Understanding Your Heart Rate Numbers","content":"• Resting Heart Rate (RHR) — At rest, 60–100 BPM. Lower = better fitness.\n• Maximum Heart Rate (MHR) — Calculated as: 220 minus age.\n• Target Heart Rate (THR) — 60–85% of MHR. Moderate = 50–70%. Vigorous = 70–85%.\n• Recovery Heart Rate — Measured 1–2 min after exercise. Faster recovery = better fitness."}]},{"id":10,"title":"Physical Activity & Fitness","weekLabel":"Week 10","color":"#e9c46a","icon":"🏋️","sections":[{"heading":"Physical Activity vs. Fitness","content":"• Physical Activity — Any movement that burns energy (walking, housework).\n• Fitness — Ability to do daily tasks with energy to spare.\n\nThey're related but not the same. You can be active without being fit, and vice versa."},{"heading":"Heart Rate Zones","content":"• Light Zone (50–60% MHR) — Walking. General health.\n• Fat-Burning Zone (60–70%) — Jogging. Burns fat, boosts metabolism.\n• Aerobic Zone (70–80%) — Running. Cardiovascular capacity.\n• Anaerobic Zone (80–90%) — Sprints. Speed and power.\n• Max Effort (90–100%) — Intense bursts. Not sustainable."},{"heading":"5 Types of Physical Activity","content":"• Aerobic — Running, swimming, cycling. Guideline: 150–300 min/week. Use the \"Talk Test.\"\n• Strength Training — Weightlifting, resistance bands. Guideline: 2–3 times/week, 48 hrs rest between.\n• Flexibility & Mobility — Yoga, stretching. Guideline: 2–3 times/week, hold 15–30 seconds.\n• Balance & Coordination — Tai Chi, stability ball. Prevents falls.\n• Recreational Sports — Basketball, soccer, tennis. 1–2 sessions/week."},{"heading":"The FITT Principle","content":"FITT is a framework for effective workout planning:\n\n• Frequency (F) — How often per week.\n• Intensity (I) — How hard you work.\n• Time (T) — Duration of each session.\n• Type (T) — What kind of exercise.\n\nAdjust these variables based on fitness level and goals."}]},{"id":11,"title":"Eating Around Exercise","weekLabel":"Week 11","color":"#f4a261","icon":"🍌","sections":[{"heading":"When Should You Exercise?","content":"No single \"best\" time — depends on you:\n\n• Morning — Boosts metabolism, may burn more fat (especially fasted). Fewer distractions.\n• Afternoon/Evening — Peak body temperature and hormones. Better performance. But may interfere with sleep."},{"heading":"What to Eat BEFORE Exercise","content":"Goal: Fuel your workout.\n\n• 2–3 Hours Before (Full Meal): Oatmeal with banana, whole-grain toast with eggs, brown rice with chicken.\n• 30–60 Minutes Before (Snack): Banana with peanut butter, yogurt with honey.\n\nFocus on: Complex carbs, some protein, minimal fat.\n\nHydration: Drink 500–600 mL water 2–3 hours before."},{"heading":"What to Eat AFTER Exercise","content":"Goal: Recover, rebuild, rehydrate.\n\n• Immediate Snack (within 30 min): Banana milkshake, chocolate milk.\n• Full Meal (within 2 hours): Grilled fish with veggies, chicken with sweet potatoes.\n\nFocus on: Protein to repair, carbs to refill energy, moderate fat.\n\nHydration: Replace 1.5x the weight lost during exercise with water."}]},{"id":12,"title":"The 6 Stages of Change","weekLabel":"Week 12","color":"#6a994e","icon":"🔄","sections":[{"heading":"Why Do We Need Stages?","content":"Changing a health habit isn't overnight. Most people skip steps and fail. Understanding stages helps you know where you are and what to do next."},{"heading":"Stage 1: Precontemplation (Denial)","content":"You don't see a problem yet. You defend your current habits.\n\nExample: \"I don't think my eating habits are a problem.\"\n\nYou haven't connected your habits to any negative outcome."},{"heading":"Stage 2: Contemplation (Thinking About It)","content":"You know there might be a problem but are weighing pros and cons.\n\nExample: \"I know I should eat more vegetables, but I'm not sure how to start.\"\n\nThis stage can last weeks or even years."},{"heading":"Stage 3: Preparation (Getting Ready)","content":"You've decided to change and are researching and planning. Don't skip this!\n\nExample: \"I've bought vegetables and started looking up healthy recipes.\"\n\nSkipping this is one of the biggest reasons people fail."},{"heading":"Stage 4: Action (Doing It)","content":"You're actively making changes. Shortest stage — can last up to 6 months. Requires the most willpower.\n\nExample: \"I've replaced sugary snacks with fruits.\"\n\nTip: Use short-term rewards to stay motivated."},{"heading":"Stage 5: Maintenance (Keeping It Up)","content":"You've maintained your new habit and are avoiding relapse. Plan ahead.\n\nExample: \"I've been eating whole grains for 6 months. I plan meals in advance.\"\n\nRequires patience — new habits take time to feel natural."},{"heading":"Stage 6: Termination (It's Permanent)","content":"Your new habit is fully part of your life. No temptation to revert.\n\nExample: \"Eating healthy is just part of my life now.\"\n\nThe ultimate goal — change becomes second nature."}]},{"id":13,"title":"Stress & Food","weekLabel":"Weeks 13–14","color":"#9b5de5","icon":"🧘","sections":[{"heading":"Foods That HELP with Stress","content":"• Complex Carbohydrates — Boost serotonin (the calm chemical).\n• Nuts & Seeds — High in magnesium and healthy fats for brain function.\n• Herbal Teas (chamomile, green tea) — Calming properties.\n• Berries — Rich in antioxidants and vitamin C.\n• Turmeric — Contains curcumin, anti-inflammatory, reduces anxiety."},{"heading":"Foods That INCREASE Stress","content":"• Caffeine — Increases anxiety, disrupts sleep.\n• Sugar — Blood sugar spikes and crashes → irritability.\n• Fried Foods — Cause inflammation, negatively affect mood.\n\nPattern: processed, high-sugar, high-caffeine foods worsen stress."},{"heading":"How Exercise Fights Stress","content":"• Reduces cortisol and adrenaline (stress hormones).\n• Releases Endorphins (natural \"happy hormones\").\n• Boosts Serotonin & Dopamine (mood and behavior neurotransmitters)."}]},{"id":15,"title":"Food, Mood & Stress Eating","weekLabel":"Week 15","color":"#f77f00","icon":"🧠","sections":[{"heading":"The Gut-Brain Connection","content":"About 90% of serotonin is made in the gut. What you eat directly affects emotions. The brain uses 20% of total energy from blood glucose — unstable blood sugar = poor mood and focus."},{"heading":"Why Consistent Eating Matters","content":"• Skipping meals = low energy and brain fog.\n• Blood sugar swings = mood swings.\n• Breakfast regularly = helps maintain healthy weight.\n• Carbs produce serotonin — cutting them can worsen mood.\n• Hydration improves thinking, mood, and sleep."},{"heading":"What is Emotional/Stress Eating?","content":"Eating in response to feelings, not hunger. Triggers: boredom, loneliness, stress, sadness.\n\nHow to check:\n• Ask: \"Am I physically hungry?\"\n• Wait 5 minutes. If urge fades, it was emotional eating."},{"heading":"Common Barriers to Healthy Eating","content":"• Busy schedules\n• Cost of healthy food\n• Too much eating out / fast food\n• High-calorie beverages\n• Mindless snacking\n• Eating late at night\n• Large portion sizes"},{"heading":"Setting Boundaries for Yourself","content":"• Eat out ≤ twice a week.\n• Cut sugar from tea/coffee.\n• No caffeine after 2 PM.\n• Drink ≥ 2 litres water daily.\n• Ration snacks into a daily box.\n• No eating after 9 PM.\n• Try one new vegetable each week."}]}];
+const videoData={"9":{"videos":[{"num":1,"title":"What Happens to Your Body When You Start Exercising","url":"https://www.youtube.com/watch?v=KEhbYNmY3N4","summary":"Exercise triggers deep biological changes beyond visible results. The body produces serotonin, endorphins, and BDNF (Brain-Derived Neurotrophic Factor) during exercise, which reduce stress, lift mood, improve sleep, and boost learning. Exercising increases dopamine — the motivation chemical — so you feel energized instead of lazy. Physically, within weeks your metabolism rises due to increased mitochondria. Mitochondria convert carbs, fats, and proteins into fuel; after 6–8 weeks they can increase by up to 50%. Muscle cells burn more calories than fat cells even at rest, meaning exercise keeps burning calories long after you stop.","keypoints":["Exercise produces serotonin, endorphins, and BDNF — all reduce stress and improve mood","Dopamine (motivation chemical) increases directly when you exercise","Exercise does NOT cause weight loss directly — it causes muscle gain, and muscle burns more calories","Mitochondria can increase by up to 50% after 6–8 weeks of consistent exercise","Muscle cells burn more calories than fat cells even when resting"]},{"num":2,"title":"How Exercise Impacts Your Brain","url":"https://www.youtube.com/watch?v=pc5uXQm7e6g","summary":"The real purpose of exercise is to build and condition the brain — muscles and heart are side effects. Humans evolved as hunter-gatherers who walked 5–10 miles daily; our sedentary lifestyle causes a massive mismatch with our biology. Inactivity physically shrinks the brain. High-intensity aerobic exercise (heart rate at 80%+ of max) is most beneficial for the brain. Benefits include: improved learning and memory, reduced depression, stress relief, prevention of cognitive decline and Alzheimer's. Exercise balances neurotransmitters (serotonin, norepinephrine, dopamine) rather than just boosting them, unlike prescription drugs.","keypoints":["The brain's main purpose is to perform complex motor movements — a mobile creature needs a brain","Inactivity physically shrinks the brain over time","High-intensity aerobic exercise (80%+ max heart rate) has the most powerful brain benefits","Exercise balances neurotransmitters — unlike drugs which only increase them","Students with higher fitness scores consistently have higher test scores"]},{"num":3,"title":"Exercise and Mental Well-Being (Mental Health Foundation)","url":"https://www.youtube.com/watch?v=lSuekPtI_Kc","summary":"Physical activity benefits mental well-being, not just physical health. Around 20 million adults in the UK are currently inactive. People with serious mental health problems (e.g., schizophrenia, bipolar disorder) live 10–20 years less than the general population, partly due to higher rates of diabetes, hypertension, and smoking. The Mental Health Foundation ran a 3-month physical activity intervention for people with serious mental health problems. Key finding: physical activity programmes must be designed with input from people who have mental health challenges. Activity does not have to mean the gym — any movement at any age counts.","keypoints":["People with serious mental health problems live 10–20 years less than the general population","Physical inactivity worsens mental health conditions like depression and anxiety","Activity programmes should be co-designed with people who have mental health challenges","Physical activity is accessible to everyone — it doesn't have to mean going to a gym","Being active lowers blood pressure, boosts energy, and aids relaxation"]},{"num":4,"title":"How Checking Your Pulse Rate Works","url":"https://www.youtube.com/watch?v=7xoTzpSKdpQ","summary":"Pulse rate equals heart rate and is a direct measure of cardiovascular health. To check: place index and middle fingers over the radial artery (thumb side of wrist), push slightly until you feel the pulse, then count beats. You can count for 10 seconds and multiply by 6, or 20 seconds and multiply by 3, or count for a full 60 seconds. Normal resting pulse rate for healthy adults is 60–100 BPM. Pulse rate increases during exercise, illness, injury, or emotional stress. Heart contractions raise blood pressure in the arteries, which creates the detectable pulse.","keypoints":["Pulse rate is exactly equal to heart rate — it is a direct measure","Use index and middle finger on the radial artery (thumb side of wrist) to measure","Counting methods: 10 sec × 6, or 20 sec × 3, or count for full 60 seconds","Normal resting pulse rate for adults: 60–100 BPM","Pulse rate increases during exercise, illness, injury, and emotional stress"]}],"miniQuiz":[{"q":"Which protein does the body produce during exercise that supports brain function and learning?","o":["Insulin","BDNF (Brain-Derived Neurotrophic Factor)","Cortisol","Glycogen"],"a":1},{"q":"After how many weeks can mitochondria increase by up to 50%?","o":["2–3 weeks","4–5 weeks","6–8 weeks","12+ weeks"],"a":2},{"q":"Why does inactivity cause the brain to shrink?","o":["The brain only needs blood flow","Fewer complex movements means less brain is needed","Lack of sleep causes it","It only happens in old age"],"a":1},{"q":"What is the normal resting pulse rate for healthy adults?","o":["30–50 BPM","60–100 BPM","100–140 BPM","140–180 BPM"],"a":1},{"q":"How long did the Mental Health Foundation's physical activity intervention last?","o":["1 month","3 months","6 months","1 year"],"a":1}]},"10":{"videos":[{"num":1,"title":"The Benefits of Playing Sports (TED-Ed)","url":"https://www.youtube.com/watch?v=hmFQqjMF_f0","summary":"Exercise benefits bodies and minds — strengthening bones, clearing bad cholesterol, and reducing risk of stroke, high blood pressure, and diabetes. The brain releases endorphins during workouts, leading to a 'runner's high' that sharpens focus and improves mood. However, team sports go beyond individual exercise: they provide psychological benefits through trust, cooperation, and shared goals. Team commitment makes it easier to build a consistent exercise habit. School sport participation reduces depression risk for up to 4 years and boosts self-esteem.","keypoints":["Endorphins from exercise create a 'runner's high' — improving mood and memory","Team sports provide psychological benefits beyond physical exercise alone","Being on a team teaches trust, cooperation, and working toward shared goals","Team commitment helps build a regular exercise habit","School sport participation reduces depression risk for up to 4 years"]},{"num":2,"title":"How Stretching Works (TED-Ed)","url":"https://www.youtube.com/watch?v=g1pb2aK2we4","summary":"There are two types of stretching: dynamic stretches (controlled movements engaging multiple muscles) and static stretches (holding a fixed position for 30 seconds). Unlike rubber bands, muscles are viscoelastic — they change shape under stress and retain elongation. Stretching pulls on protective tissue, tendons, and collagen/elastin proteins. Sarcomeres (smallest contracting muscle units) relax to elongate muscle fibers. With each 30-second stretch, muscle resistance decreases, allowing continual elongation. Improved flexibility from stretching reduces the risk of muscle injuries.","keypoints":["Two types of stretching: dynamic (movement) and static (holding position)","Muscles are viscoelastic — they change and retain new length, unlike rubber bands","Sarcomeres are the smallest contracting unit of muscle tissue","Muscle resistance decreases with each repeated 30-second stretch","Stretching improves flexibility and reduces risk of muscle injuries"]},{"num":3,"title":"How Posture Impacts Your Health (TED-Ed)","url":"https://www.youtube.com/watch?v=OyK0oE5rwFY","summary":"Posture is the foundation for every body movement and determines how well your body handles stress like gravity. Poor posture forces muscles to overwork, some becoming tight while others weaken. This causes extra wear on joints, increases accident risk, and makes organs like lungs less efficient. Poor posture is linked to scoliosis, tension headaches, and back pain, and can even affect emotions and pain sensitivity. Good posture has an S-shaped spine with three curves (neck, shoulders, lower back). The spine's curves develop by 12–18 months as muscles strengthen.","keypoints":["Posture is the foundation for all body movement and stress adaptation","Poor posture causes muscle imbalance — some tight, some weakened","Linked to scoliosis, tension headaches, back pain, and reduced lung efficiency","Good posture = S-shaped spine with 3 curves (neck, shoulders, lower back)","Posture can influence emotional state and sensitivity to pain"]},{"num":4,"title":"Types of Physical Activity","url":"https://www.youtube.com/watch?v=Zp-_YldFCIY","summary":"There are 4 main types of physical activity: endurance (aerobic), strength, balance, and flexibility. Endurance activities (brisk walking, swimming, biking) increase breathing and heart rate and improve heart, lung, and circulatory health. Strength exercises (lifting weights, resistance bands) make everyday tasks easier and prevent falls. Balance exercises (Tai Chi, yoga) improve coordination and joint stability. Flexibility/stretching increases range of motion, improves posture, increases blood flow to muscles, and relieves stress.","keypoints":["4 types of physical activity: endurance, strength, balance, and flexibility","Endurance (aerobic) exercises improve heart, lung, and circulatory system health","Strong muscles prevent falls and make daily tasks easier","Balance exercises improve coordination and joint stability","Stretching increases range of motion, blood flow, and stress relief"]}],"miniQuiz":[{"q":"What psychological benefit does team sport participation provide beyond individual exercise?","o":["Only physical fitness","Trust, cooperation, and shared goal-setting","Better nutrition","Longer sleep"],"a":1},{"q":"What makes muscles different from rubber bands when stretching?","o":["Muscles are elastic only","Muscles are viscoelastic — they change and retain new shape","Muscles cannot be stretched","Rubber bands are viscoelastic"],"a":1},{"q":"Which conditions has poor posture been linked to?","o":["Only skin disease","Scoliosis, tension headaches, and back pain","Only heart disease","Only eye problems"],"a":1},{"q":"How many main types of physical activity are there according to the video?","o":["2","3","4","5"],"a":2},{"q":"For how many years can school sport participation reduce depression risk?","o":["1 year","2 years","Up to 4 years","Up to 10 years"],"a":2}]},"11":{"videos":[{"num":1,"title":"What To Eat Before Exercise (PictureFit)","url":"https://www.youtube.com/watch?v=VggEiu2vZy4","summary":"Yes, you should eat before workouts. The top priority is overall nutrition — calories, whole foods, and protein. Training fasted hurts performance; you burn more calories in a fed state because you can train harder. The best pre-workout macronutrient is carbohydrates (especially for endurance), as they replenish glycogen stores. Pairing carbs with protein can increase time to exhaustion by up to 40% for endurance activities. Pre-exercise protein slows muscle breakdown. Fat is the least important pre-workout macro — its effects on performance are largely neutral. Any form works: solid, liquid, or gel.","keypoints":["Overall nutrition (calories + protein) matters more than any pre-workout timing","Training fasted hurts performance — fed state allows harder, longer training","Carbohydrates are the most beneficial pre-workout macronutrient (replenishes glycogen)","Carbs + protein together can increase endurance time to exhaustion by up to 40%","Fat is the least important pre-workout macro — largely neutral effect on performance"]},{"num":2,"title":"What to Eat Before and After a Workout","url":"https://www.youtube.com/watch?v=58Bt4-NfBnM","summary":"Fueling properly before and after exercise maximizes results and speeds recovery. Top pre-workout foods: bananas (27g carbs, vitamin B6, potassium — reduces cramps), oatmeal with fruit (steady energy, 27g carbs, 4g fiber), fruit & yogurt smoothie (protein + quick-digesting carbs), PB&J sandwich (carbs + protein + healthy fats), and trail mix (quick carbs + plant protein). Post-workout, muscles act like sponges absorbing nutrients. Eating within 1 hour after exercise replenishes glycogen and supports muscle recovery. Focus on a mix of protein and carbohydrates.","keypoints":["Bananas are ideal pre-workout: 27g carbs, vitamin B6, and potassium to prevent cramps","Oatmeal provides slow-release energy with 4g fiber to stabilize blood sugar","Greek yogurt provides ~20g protein per cup — good for muscle maintenance","Post-workout muscles act like sponges — eat within 1 hour to maximize recovery","Post-workout focus: combination of protein (repair) and carbs (glycogen refill)"]}],"miniQuiz":[{"q":"Which macronutrient shows the most consistent pre-workout benefits for endurance?","o":["Fat","Vitamins","Carbohydrates","Fiber"],"a":2},{"q":"By how much can combining carbs and protein increase endurance time to exhaustion?","o":["Up to 10%","Up to 20%","Up to 40%","Up to 80%"],"a":2},{"q":"Why are bananas considered an ideal pre-workout food?","o":["They are high in fat","They contain 27g carbs, vitamin B6, and potassium","They have no calories","They only contain protein"],"a":1},{"q":"Within what time frame should you eat after exercise to maximize recovery?","o":["Within 5 minutes","Within 1 hour","Within 4 hours","The next day"],"a":1},{"q":"What does glycogen represent in the body?","o":["A type of fat","A stored form of energy from carbohydrates","A muscle protein","A vitamin"],"a":1}]},"12":{"videos":[{"num":1,"title":"The 6 Stages of Change (Transtheoretical Model)","url":"https://www.youtube.com/watch?v=JitQP2neMFk","summary":"The Transtheoretical Model describes 6 stages of behavioral change. Precontemplation: not seeing a problem, often pushed by others. Contemplation: acknowledging an issue, weighing pros and cons (decisional balance). Preparation: researching, planning, setting goals — poorly formed goals lead to failure. Action: putting plans into practice; change is incremental and takes patience. Relapse is NOT a failure — it's an 'upward spiral' where you learn from each attempt. Maintenance: sustaining changes, identifying triggers, planning for obstacles. Termination: the old behavior is no longer tempting — rarely fully reached for most changes.","keypoints":["Decisional balance (weighing pros and cons) is the key strategy to move from Contemplation to Preparation","Poorly formed or unrealistic goals in Preparation are the #1 reason people fail in Action","Relapse is seen as an upward spiral — you learn from each failed attempt","Change is usually incremental — be patient and compassionate with yourself","Termination (where old habits feel permanently gone) is rarely fully reached"]}],"miniQuiz":[{"q":"What is 'decisional balance' in the stages of change model?","o":["A type of exercise","Weighing the pros and cons of changing","A nutrition plan","A meditation technique"],"a":1},{"q":"Why do poorly formed goals in Preparation usually lead to failure?","o":["Goals don't matter at all","They are too vague or unrealistic to act on","They are too easy","They skip the Action stage"],"a":1},{"q":"In the model, how is relapse viewed?","o":["A total failure requiring starting over","An upward spiral where you learn from each attempt","Something that never happens","A sign to quit trying"],"a":1},{"q":"Which stage involves actively putting plans into action?","o":["Precontemplation","Contemplation","Preparation","Action"],"a":3}]},"13":{"videos":[{"num":1,"title":"Eat These Foods to Remove Stress, Anxiety, Depression","url":"https://www.youtube.com/watch?v=JdF6kosMCqY","summary":"Specific foods can actively combat stress and anxiety. Green vegetables (kale, spinach) contain folate which produces dopamine. Turkey contains tryptophan which produces serotonin for relaxation. Yogurt's probiotics support the gut-brain connection. Salmon's omega-3s counteract stress hormones. Blueberries strengthen the immune system. Pistachios lower blood pressure and heart rate. Dark chocolate reduces cortisol. Seeds (flaxseed, pumpkin) provide magnesium to relax muscles. Bananas act as natural beta-blockers. Turmeric reduces anxiety and improves mood. Tart cherries provide melatonin for better sleep.","keypoints":["Green veggies (kale, spinach) contain folate → produces dopamine (pleasure chemical)","Turkey's tryptophan produces serotonin for relaxation and better sleep","Salmon's omega-3 fatty acids counteract stress hormones like adrenaline and cortisol","Dark chocolate reduces cortisol and relaxes blood vessel walls","Bananas act as natural beta-blockers — they prevent adrenaline from binding to receptors"]},{"num":2,"title":"How Stress Affects Your Body (TED-Ed)","url":"https://www.youtube.com/watch?v=v-t1Z5-oPtU","summary":"Stress is a hardwired physical response, not just an emotion. The adrenal gland releases cortisol, adrenaline (epinephrine), and norepinephrine. Adrenaline speeds up the heart and raises blood pressure, causing hypertension over time. Cortisol damages the endothelium (blood vessel lining), triggering atherosclerosis (cholesterol plaque buildup) — increasing heart attack and stroke risk. Stress activates the autonomic nervous system, disrupting gut contractions and causing IBS and heartburn. Chronic stress changes gut bacteria composition. Cortisol increases appetite for energy-dense comfort foods, and excess calories get stored as visceral (belly) fat — which actively releases harmful cytokines.","keypoints":["Adrenal glands release cortisol, adrenaline, and norepinephrine during stress","Chronic adrenaline causes hypertension; cortisol triggers atherosclerosis","Stress disrupts gut contractions via the brain-gut connection → IBS and heartburn","Cortisol increases appetite and craving for comfort foods (energy-dense carbs)","Excess stress calories stored as visceral fat — an active organ releasing harmful cytokines"]}],"miniQuiz":[{"q":"Which nutrient in green vegetables like spinach produces dopamine?","o":["Vitamin C","Omega-3","Folate","Tryptophan"],"a":2},{"q":"What do bananas do that helps reduce anxiety?","o":["They boost cortisol","They act as natural beta-blockers","They increase adrenaline","They have no effect on hormones"],"a":1},{"q":"What does chronic cortisol do to blood vessels?","o":["It strengthens them","It damages the endothelium, triggering atherosclerosis","It has no effect","It only affects the heart"],"a":1},{"q":"How does chronic stress affect gut bacteria?","o":["It has no effect","It increases healthy bacteria","It changes the composition and function of gut bacteria","It eliminates all bacteria"],"a":2},{"q":"What type of fat does excess cortisol cause you to store?","o":["Subcutaneous fat only","No fat at all","Visceral (deep belly) fat","Fat only in limbs"],"a":2}]}};
+const quiz=[{"q":"According to the WHO, health is defined as:","o":["The absence of all diseases","A state of complete physical, mental, and social well-being","Having a fit body and good diet","Living a long life free from stress"],"a":1,"topic":"Week 1"},{"q":"Which of the following is a NON-modifiable determinant of health?","o":["Diet quality","Smoking habits","Genetics and family history","Sleep patterns"],"a":2,"topic":"Week 1"},{"q":"Which type of wellbeing involves having a sense of meaning and purpose in life?","o":["Emotional wellbeing","Social wellbeing","Financial wellbeing","Spiritual wellbeing"],"a":3,"topic":"Week 1"},{"q":"The Wellness Continuum is best described as:","o":["A fixed score that measures fitness","A spectrum from premature death to optimal wellness","A diet plan for healthy living","A type of medical test"],"a":1,"topic":"Week 1"},{"q":"Social Determinants of Health include which of the following?","o":["Genetics and age","Economic stability and education access","Body composition and BMI","Heart rate and blood pressure"],"a":1,"topic":"Week 1"},{"q":"What is the recommended percentage of daily calories that should come from carbohydrates?","o":["20–30%","30–40%","45–65%","70–80%"],"a":2,"topic":"Week 2"},{"q":"Which type of fiber dissolves in water and helps lower cholesterol?","o":["Insoluble fiber","Cellulose","Soluble fiber","Lignin"],"a":2,"topic":"Week 2"},{"q":"A food with a HIGH Glycemic Index will:","o":["Release glucose very slowly","Cause a rapid spike in blood sugar","Have no effect on blood sugar","Only affect fat cells"],"a":1,"topic":"Week 2"},{"q":"Which of the following is NOT one of the 6 principles of a balanced diet?","o":["Adequacy","Maximization","Moderation","Variety"],"a":1,"topic":"Week 2"},{"q":"Which statement about carbs is actually TRUE?","o":["All carbs are unhealthy","Cutting carbs is the only way to lose weight","Fruit is bad because it contains sugar","Excess calories from any source — not just carbs — cause weight gain"],"a":3,"topic":"Week 2"},{"q":"What does BMI stand for and what does it measure?","o":["Body Muscle Index — muscle mass","Body Mass Index — estimates health risk using height and weight","Body Metabolism Index — metabolic rate","Body Moisture Index — hydration levels"],"a":1,"topic":"Week 8"},{"q":"A BMI of 27 falls into which category?","o":["Underweight","Acceptable","Overweight","Obesity Class I"],"a":2,"topic":"Week 8"},{"q":"Android obesity (apple shape) increases risk for which conditions?","o":["Only skin diseases","Heart disease, diabetes, hypertension, and stroke","Only bone disorders","Only mental health issues"],"a":1,"topic":"Week 8"},{"q":"Why is BMI considered a limited measurement tool?","o":["It only works for women","It cannot differentiate between fat and lean muscle mass","It measures hydration instead","It requires expensive equipment"],"a":1,"topic":"Week 8"},{"q":"Waist-to-Hip Ratio is calculated by:","o":["Dividing hip circumference by height","Dividing waist circumference by hip circumference","Multiplying waist by height","Dividing BMI by waist size"],"a":1,"topic":"Week 8"},{"q":"According to modern science, which factors can change your body type over time?","o":["Only genetics","Only age and sex","Diet, physical activity, hormones, sleep, and stress","Nothing — body type is permanent"],"a":2,"topic":"Week 9"},{"q":"Which somatotype is described as naturally thin with narrow shoulders and low fat storage?","o":["Endomorph","Mesomorph","Ectomorph","Isomorph"],"a":2,"topic":"Week 9"},{"q":"Maximum Heart Rate (MHR) is calculated using which formula?","o":["200 minus age","220 minus age","250 minus age","180 minus age"],"a":1,"topic":"Week 9"},{"q":"A lower Resting Heart Rate (RHR) generally indicates:","o":["Poor cardiovascular fitness","Average fitness levels","Better cardiovascular fitness","A medical emergency"],"a":2,"topic":"Week 9"},{"q":"Recovery Heart Rate is measured at what point after exercise?","o":["Immediately during exercise","1–2 minutes after stopping exercise","30 minutes after exercise","Only the next day"],"a":1,"topic":"Week 9"},{"q":"What is the recommended weekly duration for moderate-intensity aerobic activity?","o":["30–60 minutes","60–90 minutes","150–300 minutes","300–500 minutes"],"a":2,"topic":"Week 10"},{"q":"The Fat-Burning Zone corresponds to which percentage of Maximum Heart Rate?","o":["50–60%","60–70%","70–80%","80–90%"],"a":1,"topic":"Week 10"},{"q":"What does the 'T' for Time in the FITT Principle refer to?","o":["The type of food eaten","The temperature of the gym","The duration of each training session","The number of days per week"],"a":2,"topic":"Week 10"},{"q":"The 'Talk Test' is used to measure:","o":["Lung capacity precisely","Whether you are exercising at moderate intensity","Your vocal strength","Blood oxygen levels"],"a":1,"topic":"Week 10"},{"q":"How long should rest be between strength training sessions for the same muscle group?","o":["12 hours","24 hours","48 hours","72 hours"],"a":2,"topic":"Week 10"},{"q":"How long before exercise should you drink 500–600 mL of water?","o":["15 minutes before","30 minutes before","2–3 hours before","Right after exercise"],"a":2,"topic":"Week 11"},{"q":"Which macronutrient should be MINIMAL in a pre-workout meal?","o":["Carbohydrates","Protein","Fat","Vitamins"],"a":2,"topic":"Week 11"},{"q":"Within what time frame should a post-workout meal or snack ideally be consumed?","o":["Immediately before exercise","30 minutes to 2 hours after exercise","5–6 hours after exercise","Only the next day"],"a":1,"topic":"Week 11"},{"q":"Why is evening exercise sometimes discouraged?","o":["It burns fewer calories","It can interfere with sleep","It only works for beginners","It damages muscles"],"a":1,"topic":"Week 11"},{"q":"What is the main purpose of eating AFTER exercise?","o":["To gain weight quickly","To replenish glycogen, repair muscle, and rehydrate","To increase blood sugar as fast as possible","To replace all lost nutrients instantly"],"a":1,"topic":"Week 11"},{"q":"In which stage of change is a person NOT yet acknowledging that a problem exists?","o":["Contemplation","Preparation","Precontemplation","Action"],"a":2,"topic":"Week 12"},{"q":"Which stage of change is described as the 'research phase'?","o":["Precontemplation","Contemplation","Preparation/Determination","Maintenance"],"a":2,"topic":"Week 12"},{"q":"The Action stage of change typically lasts:","o":["A few years","About 6 months or less","Exactly one week","Only one day"],"a":1,"topic":"Week 12"},{"q":"What is the main goal of the Maintenance stage?","o":["To start a new habit","To maintain the new status quo and avoid relapse","To research new diets","To decide whether to change"],"a":1,"topic":"Week 12"},{"q":"In the Termination stage, a person:","o":["Is just beginning to think about change","Feels fully tempted to go back","No longer feels tempted to revert to old habits","Is still in the planning phase"],"a":2,"topic":"Week 12"},{"q":"Why do complex carbohydrates help with stress management?","o":["They increase cortisol levels","They can increase serotonin levels, which have a calming effect","They eliminate all anxiety instantly","They have no effect on the brain"],"a":1,"topic":"Weeks 13–14"},{"q":"Which of the following foods is listed as INCREASING stress?","o":["Almonds","Chamomile tea","Fried foods","Blueberries"],"a":2,"topic":"Weeks 13–14"},{"q":"How does exercise help manage stress hormones?","o":["It increases cortisol production","It has no effect on hormones","It regulates stress hormones like cortisol and adrenaline","It only affects serotonin"],"a":2,"topic":"Weeks 13–14"},{"q":"Turmeric helps reduce stress because it contains:","o":["Caffeine","Curcumin, which has anti-inflammatory properties","High amounts of sugar","Only vitamins"],"a":1,"topic":"Weeks 13–14"},{"q":"Why is caffeine considered a stress-increasing food?","o":["It lowers blood sugar","It can increase anxiety and disrupt sleep","It boosts serotonin levels","It has a calming effect"],"a":1,"topic":"Weeks 13–14"},{"q":"What percentage of serotonin is produced in the gut?","o":["10%","50%","75%","About 90%"],"a":3,"topic":"Week 15"},{"q":"How much of the body's total energy does the brain use?","o":["5%","10%","20%","50%"],"a":2,"topic":"Week 15"},{"q":"What is a key sign that you might be engaging in emotional eating?","o":["You ate breakfast on time","You feel physically hungry","You are not physically hungry but feel the urge to eat","You just finished exercising"],"a":2,"topic":"Week 15"},{"q":"Which of the following is listed as a barrier to healthy eating?","o":["Having too much free time","Eating out no more than twice a week","Mindless snacking","Drinking only water"],"a":2,"topic":"Week 15"},{"q":"Why does skipping meals negatively affect your mood?","o":["It increases serotonin too much","It causes low energy and blood sugar fluctuations leading to mood swings","It has no effect on mood","It only affects physical health"],"a":1,"topic":"Week 15"}];
+const finalExam=[{"q":"Exercise is described as a 'keystone habit' because:","o":["It only affects physical fitness","If practiced, it influences change in every aspect of life","It is only useful for athletes","It has no effect on mental health"],"a":1,"topic":"Week 9"},{"q":"Which somatotype is muscular with broad shoulders?","o":["Ectomorph","Endomorph","Mesomorph","Isomorph"],"a":2,"topic":"Week 9"},{"q":"What do mitochondria do in muscle cells?","o":["Store fat","Convert carbs, fats, and proteins into fuel","Produce hormones only","Filter blood"],"a":1,"topic":"Week 9"},{"q":"Target Heart Rate (THR) is calculated as what percentage of MHR?","o":["40–60%","60–85%","85–100%","10–30%"],"a":1,"topic":"Week 9"},{"q":"What is the main reason inactivity causes the brain to shrink?","o":["Lack of sleep","Fewer complex movements means less brain is needed","Dehydration","Poor nutrition alone"],"a":1,"topic":"Week 9"},{"q":"Which heart rate zone is associated with jogging and fat burning?","o":["50–60% MHR","60–70% MHR","70–80% MHR","80–90% MHR"],"a":1,"topic":"Week 10"},{"q":"What is the key difference between dynamic and static stretching?","o":["Dynamic is holding still; static is movement","Dynamic is controlled movement; static is holding a fixed position","They are the same thing","Dynamic only works for arms"],"a":1,"topic":"Week 10"},{"q":"What does the 'I' in FITT stand for?","o":["Interval","Intensity","Immunity","Imagination"],"a":1,"topic":"Week 10"},{"q":"Poor posture makes which organ less efficient?","o":["The liver","The kidneys","The lungs","The stomach"],"a":2,"topic":"Week 10"},{"q":"School sport participation reduces depression risk for how long?","o":["Up to 1 year","Up to 2 years","Up to 4 years","Up to 10 years"],"a":2,"topic":"Week 10"},{"q":"What is the #1 priority before considering pre-workout nutrition?","o":["Eating as much as possible","Your overall daily nutrition (calories, whole foods, protein)","Drinking energy drinks","Skipping breakfast"],"a":1,"topic":"Week 11"},{"q":"Why is oatmeal a good pre-workout food?","o":["It is high in fat","It provides slow-release energy with fiber to stabilize blood sugar","It has no carbohydrates","It is only for after workouts"],"a":1,"topic":"Week 11"},{"q":"What should you replace after exercise to avoid dehydration?","o":["Only vitamins","1.5x the weight lost during exercise with water","Nothing — hydration doesn't matter","Only electrolytes"],"a":1,"topic":"Week 11"},{"q":"Which macronutrient is least important before exercise?","o":["Carbohydrates","Protein","Fat","Fiber"],"a":2,"topic":"Week 11"},{"q":"Greek yogurt is recommended pre-workout mainly because it provides:","o":["High fat content","Around 20g of protein per cup","Only vitamins","Only carbohydrates"],"a":1,"topic":"Week 11"},{"q":"What strategy helps move a person from Contemplation to Preparation?","o":["Ignoring the problem","Decisional balance — weighing pros and cons","Doing nothing","Blaming others"],"a":1,"topic":"Week 12"},{"q":"Why is the Preparation stage so critical?","o":["It is the longest stage","Skipping it is one of the biggest reasons people fail","It requires no effort","It only applies to exercise"],"a":1,"topic":"Week 12"},{"q":"In the stages of change model, what does relapse represent?","o":["Permanent failure","An upward spiral — learning from each attempt","A sign to stop trying","Moving directly to Termination"],"a":1,"topic":"Week 12"},{"q":"What makes someone move from Precontemplation to Contemplation?","o":["A shift in perspective — recognizing pros of change","Nothing can cause this shift","Only a doctor can trigger it","It happens automatically after 1 year"],"a":0,"topic":"Week 12"},{"q":"The Action stage requires the most:","o":["Rest","Research","Willpower","Social support only"],"a":2,"topic":"Week 12"},{"q":"Which amino acid in turkey produces serotonin?","o":["Dopamine","Cortisol","Tryptophan","Folate"],"a":2,"topic":"Weeks 13–14"},{"q":"What do salmon's omega-3 fatty acids do during stress?","o":["Increase cortisol","Counteract stress hormones like adrenaline and cortisol","Have no effect on stress","Only improve taste"],"a":1,"topic":"Weeks 13–14"},{"q":"How does chronic stress affect the endothelium?","o":["It strengthens blood vessels","It damages the inner lining, triggering atherosclerosis","It has no effect on blood vessels","It only affects the heart muscle"],"a":1,"topic":"Weeks 13–14"},{"q":"Why does cortisol increase appetite?","o":["It reduces hunger","It tells the body to replenish energy stores with energy-dense foods","It has no effect on appetite","It only affects sleep"],"a":1,"topic":"Weeks 13–14"},{"q":"What type of fat does chronic stress primarily cause the body to store?","o":["Subcutaneous fat","Muscle mass","Visceral (deep belly) fat","No additional fat"],"a":2,"topic":"Weeks 13–14"},{"q":"Why is the gut called the 'second brain'?","o":["It controls movement","About 90% of serotonin is produced there","It stores memories","It regulates heart rate"],"a":1,"topic":"Week 15"},{"q":"What happens to mood when blood sugar is unstable?","o":["Mood improves","Nothing changes","Mood and focus suffer","Only physical health is affected"],"a":2,"topic":"Week 15"},{"q":"Which of these is a sign of emotional eating?","o":["You just finished a workout","You feel physically hungry","You are not hungry but feel the urge to eat","You ate breakfast on time"],"a":2,"topic":"Week 15"},{"q":"How much of the body's energy does the brain consume?","o":["5%","10%","20%","50%"],"a":2,"topic":"Week 15"},{"q":"Why can cutting carbs entirely worsen your mood?","o":["Carbs have no effect on mood","Carbs produce serotonin — cutting them reduces the calm chemical","Carbs only affect muscles","Cutting carbs improves mood"],"a":1,"topic":"Week 15"},{"q":"Health is described as which type of state by the WHO?","o":["A permanent condition","A dynamic state that changes with habits","Only a physical condition","Only a mental condition"],"a":1,"topic":"Week 1"},{"q":"Which determinants of health are modifiable?","o":["Genetics and age","Diet, exercise, smoking, and sleep","Only environmental factors","Only social determinants"],"a":1,"topic":"Week 1"},{"q":"What are the 3 dimensions of health?","o":["Physical, financial, spiritual","Physical, mental, and social","Mental, social, and economic","Physical, environmental, and cultural"],"a":1,"topic":"Week 1"},{"q":"What is the difference between subjective and objective wellbeing?","o":["They are the same thing","Subjective = how you feel; Objective = measurable things like income","Subjective is measured; objective is felt","Only subjective wellbeing exists"],"a":1,"topic":"Week 1"},{"q":"The Wellness Continuum suggests wellness is:","o":["A fixed score","An active process requiring awareness and consistent effort","Something only doctors control","Automatic if you are young"],"a":1,"topic":"Week 1"},{"q":"What does 'nutrient density' mean?","o":["How heavy a food is","How many nutrients a food provides per calorie","The color of the food","How much fat it contains"],"a":1,"topic":"Week 2"},{"q":"Which type of carbohydrate digests slowly and provides sustained energy?","o":["Simple carbs","Complex carbs","Artificial sweeteners","Processed sugars"],"a":1,"topic":"Week 2"},{"q":"What is the formula for a balanced diet?","o":["Quantity only","Quality only","Balance = Quantity + Quality + Variety","Only Variety matters"],"a":2,"topic":"Week 2"},{"q":"Low GI foods are better for sustained energy because they:","o":["Cause blood sugar spikes","Release glucose slowly","Have no effect on blood sugar","Only affect fat cells"],"a":1,"topic":"Week 2"},{"q":"Which statement about fruit is TRUE?","o":["Fruit is bad because of sugar content","Fruit should be avoided entirely","Fruit is packed with fiber, vitamins, and antioxidants","Fruit has no nutritional value"],"a":2,"topic":"Week 2"},{"q":"What is the difference between fat mass and lean body mass?","o":["They are the same","Fat mass = body fat; Lean mass = muscles, bones, organs, water","Lean mass includes fat","Fat mass is only in the belly"],"a":1,"topic":"Week 8"},{"q":"What is the BMI formula?","o":["Weight × Height","Weight (kg) ÷ Height (m²)","Height ÷ Weight","Weight + Height"],"a":1,"topic":"Week 8"},{"q":"Which body fat distribution pattern poses a greater health risk?","o":["Gynoid (pear shape)","Android (apple shape) — fat around the belly","Equal distribution","Fat in the limbs only"],"a":1,"topic":"Week 8"},{"q":"A BMI of 32 falls into which category?","o":["Underweight","Acceptable","Overweight","Obesity Class I"],"a":3,"topic":"Week 8"},{"q":"Why is body composition considered a better health indicator than weight alone?","o":["It is easier to measure","Two people at the same weight can have very different health profiles","Weight is not measurable","Body composition only measures height"],"a":1,"topic":"Week 8"},{"q":"What role does dopamine play in the body according to exercise research?","o":["It regulates blood sugar","It is responsible for motivation and the feeling of satisfaction","It only affects muscles","It controls sleep only"],"a":1,"topic":"Week 9"},{"q":"Which of these is NOT one of the 4 types of physical activity from the video?","o":["Endurance","Strength","Meditation","Balance"],"a":2,"topic":"Week 10"},{"q":"What does the gut-brain connection mean in the context of stress?","o":["The gut and brain are unrelated","The brain communicates stress to the intestinal nervous system, disrupting digestion","Only the brain is affected by stress","The gut produces all hormones"],"a":1,"topic":"Weeks 13–14"},{"q":"Why is dark chocolate listed as a stress-reducing food?","o":["It increases cortisol","It reduces cortisol and relaxes blood vessel walls","It has no effect on stress","It only improves taste"],"a":1,"topic":"Weeks 13–14"},{"q":"What is the relationship between exercise and neurotransmitter balance?","o":["Exercise only increases neurotransmitters","Exercise has no effect on brain chemicals","Exercise balances neurotransmitters rather than just increasing them","Exercise decreases all neurotransmitters"],"a":2,"topic":"Week 9"}];
+
+// ============ STATE ============
+let currentPage='study';
+let activeWeek=null;
+let quizAnswers=new Array(45).fill(null);
+let quizSubmitted=false;
+let examAnswers=new Array(50).fill(null);
+let examSubmitted=false;
+// Mini quiz state per week: {weekId: {answers:[], submitted:false}}
+let miniState={};
+weeks.forEach(w=>{
+  if(videoData[w.id]){
+    miniState[w.id]={answers:new Array(videoData[w.id].miniQuiz.length).fill(null),submitted:false};
+  }
+});
+
+// ============ PAGE SWITCHING ============
+function switchPage(page){
+  currentPage=page;
+  ['study','videos','quiz','exam','answers'].forEach(p=>{
+    document.getElementById('page-'+p).style.display='none';
+  });
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const idx=['study','videos','quiz','exam','answers'].indexOf(page);
+  if(idx>=0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  document.getElementById('page-'+page).style.display='block';
+  if(page==='study') renderStudy();
+  if(page==='videos') renderVideos();
+  if(page==='quiz') renderQuiz();
+  if(page==='exam') renderExam();
+  if(page==='answers') renderAnswers();
+}
+
+// ============ CONTENT PARSER ============
+function parseContent(txt,color){
+  return txt.split('\n\n').map(para=>{
+    if(para.includes('•')){
+      return '<div class="bullet">'+para.split('\n').map(line=>{
+        if(line.startsWith('•')){
+          const parts=line.substring(2).split(' — ');
+          if(parts.length>1) return '<div class="bullet-row"><span class="bullet-dot" style="color:'+color+'">●</span><span class="bullet-txt"><strong>'+parts[0]+'</strong><span class="sep"> — </span>'+parts.slice(1).join(' — ')+'</span></div>';
+          return '<div class="bullet-row"><span class="bullet-dot" style="color:'+color+'">●</span><span class="bullet-txt">'+line.substring(2)+'</span></div>';
+        }
+        if(line.match(/^\d+\./)) return '<div class="bullet-row"><span class="bullet-dot" style="color:'+color+'">●</span><span class="bullet-txt">'+line+'</span></div>';
+        return '<p style="margin-top:6px">'+line+'</p>';
+      }).join('')+'</div>';
+    }
+    return '<p>'+para+'</p>';
+  }).join('');
+}
+
+// ============ STUDY PAGE ============
+function renderStudy(){
+  const el=document.getElementById('page-study');
+  el.innerHTML='<div class="hero"><div class="tag">HWB 101 — Complete Study Guide</div><h1>Health & Wellbeing</h1><p>Choose a week below to explore the material. Each topic expands with a full breakdown.</p></div><div class="week-grid" id="wgrid"></div><div class="panel" id="panel"><div class="empty"><div class="e-icon">📚</div><p>Pick a week to start learning</p></div></div>';
+  document.getElementById('wgrid').innerHTML=weeks.map(w=>'<div class="week-card" style="--wc:'+w.color+'" onclick="selectWeek('+w.id+')"><div class="wc-icon">'+w.icon+'</div><div class="wc-label" style="color:'+w.color+'">'+w.weekLabel+'</div><div class="wc-title">'+w.title+'</div></div>').join('');
+}
+function selectWeek(id){
+  activeWeek=activeWeek===id?null:id;
+  document.querySelectorAll('.week-card').forEach((c,i)=>c.classList.toggle('active',weeks[i].id===activeWeek));
+  const panel=document.getElementById('panel');
+  if(!activeWeek){panel.innerHTML='<div class="empty"><div class="e-icon">📚</div><p>Pick a week to start learning</p></div>';return}
+  const w=weeks.find(x=>x.id===activeWeek);
+  let html='<div class="panel-header" style="--ph:'+w.color+'"><div class="ph-icon">'+w.icon+'</div><div><div class="ph-label" style="color:'+w.color+'">'+w.weekLabel+'</div><div class="ph-title">'+w.title+'</div></div></div>';
+  w.sections.forEach((s,i)=>{
+    var accId='acc-'+w.id+'-'+i;
+    html+='<div class="acc open" id="'+accId+'" style="--ac:'+w.color+'"><button class="acc-head" onclick="toggleAcc(\"'+accId+'\")"><div class="ah-left"><div class="ah-num" style="background:color-mix(in srgb,'+w.color+' 18%,transparent);border-color:'+w.color+';color:'+w.color+'">'+(i+1)+'</div><span class="ah-title">'+s.heading+'</span></div><span class="ah-arrow" style="color:'+w.color+'">▼</span></button><div class="acc-body"><div class="acc-inner">'+parseContent(s.content,w.color)+'</div></div></div>';
+  });
+  panel.innerHTML=html;
+}
+function toggleAcc(id){document.getElementById(id).classList.toggle('open')}
+
+// ============ VIDEOS PAGE ============
+function renderVideos(){
+  const el=document.getElementById('page-videos');
+  const vidWeeks=[
+    {id:9,label:'Week 9',title:'Somatotypes & Physical Activity',color:'#c77dff',icon:'🏃'},
+    {id:10,label:'Week 10',title:'Physical Activity & Fitness',color:'#e9c46a',icon:'🏋️'},
+    {id:11,label:'Week 11',title:'Eating Around Exercise',color:'#f4a261',icon:'🍌'},
+    {id:12,label:'Week 12',title:'The 6 Stages of Change',color:'#6a994e',icon:'🔄'},
+    {id:13,label:'Weeks 13–14',title:'Stress & Food',color:'#9b5de5',icon:'🧘'}
+  ];
+  let html='<div class="sec-header"><div class="tag">Video Summaries & Key Points</div><h2>YouTube Videos</h2><p>Summaries, exam-focused key points, and a mini quiz for each week.</p></div><div class="sec-wrap">';
+  vidWeeks.forEach(vw=>{
+    const vd=videoData[vw.id];
+    html+='<div class="vid-block" id="vblock-'+vw.id+'"><div class="vid-block-head" onclick="toggleVidBlock('+vw.id+')" style="border-left:4px solid '+vw.color+'"><div class="vbh-icon">'+vw.icon+'</div><div class="vbh-info"><div class="vbh-week" style="color:'+vw.color+'">'+vw.label+'</div><div class="vbh-title">'+vw.title+' — '+vd.videos.length+' video'+(vd.videos.length>1?'s':'')+' + Quiz</div></div><div class="vbh-arrow">▼</div></div><div class="vid-block-body">';
+    // Video cards
+    vd.videos.forEach(v=>{
+      html+='<div class="vid-card"><div class="vc-top"><div class="vc-num">'+v.num+'</div><div class="vc-meta"><div class="vc-title">'+v.title+'</div><div class="vc-link"><a href="'+v.url+'" target="_blank">'+v.url+'</a></div></div></div><div class="vc-summary">'+v.summary+'</div><div class="vc-keypoints"><div class="kp-label">📌 Key Exam Points</div>'+v.keypoints.map(kp=>'<div class="kp-row"><div class="kp-dot"></div><div class="kp-txt">'+kp+'</div></div>').join('')+'</div></div>';
+    });
+    // Mini quiz
+    html+='<div class="mini-quiz-wrap" id="mq-'+vw.id+'"></div>';
+    html+='</div></div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+  // Render all mini quizzes
+  vidWeeks.forEach(vw=>renderMiniQuiz(vw.id));
+}
+function toggleVidBlock(id){
+  document.getElementById('vblock-'+id).classList.toggle('open');
+}
+function renderMiniQuiz(weekId){
+  const container=document.getElementById('mq-'+weekId);
+  if(!container) return;
+  const vd=videoData[weekId];
+  const st=miniState[weekId];
+  const qs=vd.miniQuiz;
+  let correct=0;
+  if(st.submitted) qs.forEach((q,i)=>{if(st.answers[i]===q.a)correct++;});
+  let html='<div class="mq-head"><span class="mq-icon">📝</span><span class="mq-title">Video Quiz</span><span class="mq-score">'+( st.submitted? '<strong>'+correct+'/'+qs.length+'</strong> correct' : qs.filter((_,i)=>st.answers[i]!==null).length+'/'+qs.length+' answered' )+'</span></div>';
+  qs.forEach((q,qi)=>{
+    html+='<div class="mq-qnum">Q'+(qi+1)+'.</div><div class="mq-q">'+q.q+'</div><div class="mq-opts" id="mq-opts-'+weekId+'-'+qi+'">';
+    q.o.forEach((opt,oi)=>{
+      let cls='';
+      if(st.submitted){
+        if(oi===q.a) cls='correct';
+        else if(oi===st.answers[qi]) cls='wrong';
+      } else {
+        if(st.answers[qi]===oi) cls='sel';
+      }
+      html+='<div class="mq-opt '+cls+'" onclick="selectMiniAns('+weekId+','+qi+','+oi+')"><span class="mo-letter">'+String.fromCharCode(65+oi)+'.</span>'+opt+'</div>';
+    });
+    html+='</div>';
+  });
+  if(!st.submitted){
+    html+='<div class="mq-nav"><button class="btn btn-primary btn-sm" onclick="submitMiniQuiz('+weekId+')">Submit →</button><button class="btn btn-outline btn-sm" onclick="resetMiniQuiz('+weekId+')">Reset</button></div>';
+  } else {
+    html+='<div class="mq-nav"><button class="btn btn-outline btn-sm" onclick="resetMiniQuiz('+weekId+')">🔄 Retake</button></div>';
+  }
+  container.innerHTML=html;
+}
+function selectMiniAns(weekId,qi,oi){
+  const st=miniState[weekId];
+  if(st.submitted) return;
+  st.answers[qi]=oi;
+  renderMiniQuiz(weekId);
+}
+function submitMiniQuiz(weekId){
+  const st=miniState[weekId];
+  const unanswered=st.answers.filter(a=>a===null).length;
+  if(unanswered>0){alert('Please answer all '+videoData[weekId].miniQuiz.length+' questions first.');return}
+  st.submitted=true;
+  renderMiniQuiz(weekId);
+}
+function resetMiniQuiz(weekId){
+  miniState[weekId]={answers:new Array(videoData[weekId].miniQuiz.length).fill(null),submitted:false};
+  renderMiniQuiz(weekId);
+}
+
+// ============ QUIZ PAGE (45 questions, slides) ============
+function renderQuiz(){
+  const el=document.getElementById('page-quiz');
+  if(quizSubmitted){renderQuizResults();return}
+  const answered=quizAnswers.filter(a=>a!==null).length;
+  const pct=Math.round((answered/45)*100);
+  el.innerHTML='<div class="sec-header"><div class="tag">Slides Quiz</div><h2>HWB 101 Quiz</h2><p>45 questions from the weekly slides. Answer all and submit.</p></div><div class="quiz-wrap"><div class="quiz-stats"><div class="quiz-stat"><div class="qs-val">45</div><div class="qs-label">Questions</div></div><div class="quiz-stat"><div class="qs-val" id="qans-count">'+answered+'</div><div class="qs-label">Answered</div></div><div class="quiz-stat"><div class="qs-val">Medium</div><div class="qs-label">Difficulty</div></div></div><div class="quiz-progress-wrap"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qprog" style="width:'+pct+'%"></div></div><div class="quiz-progress-label"><span>Progress</span><span id="qprog-lbl">'+pct+'%</span></div></div><div id="qlist"></div><div class="quiz-nav"><span style="font-size:11px;color:var(--t4)">Showing all 45 questions</span><button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz →</button></div></div>';
+  document.getElementById('qlist').innerHTML=quiz.map((q,i)=>'<div class="q-card"><div class="q-top"><div class="q-num">'+(i+1)+'</div><div><div class="q-txt">'+q.q+'</div><div class="q-topic">'+q.topic+'</div></div></div><div class="q-options" id="qopts-'+i+'">'+q.o.map((opt,oi)=>'<div class="q-opt '+(quizAnswers[i]===oi?'selected':'')+'" onclick="selQuizAns('+i+','+oi+')"><div class="opt-circle"></div><div class="opt-label"><strong style="color:var(--t4);margin-right:5px">'+String.fromCharCode(65+oi)+'.</strong>'+opt+'</div></div>').join('')+'</div></div>').join('');
+}
+function selQuizAns(qi,oi){
+  quizAnswers[qi]=oi;
+  document.getElementById('qopts-'+qi).querySelectorAll('.q-opt').forEach((el,i)=>el.classList.toggle('selected',i===oi));
+  const ans=quizAnswers.filter(a=>a!==null).length;
+  document.getElementById('qans-count').textContent=ans;
+  const p=Math.round((ans/45)*100);
+  document.getElementById('qprog').style.width=p+'%';
+  document.getElementById('qprog-lbl').textContent=p+'%';
+}
+function submitQuiz(){
+  const un=quizAnswers.filter(a=>a===null).length;
+  if(un>0){alert('Please answer all questions. '+un+' remaining.');return}
+  quizSubmitted=true;
+  renderQuizResults();
+}
+function renderQuizResults(){
+  const el=document.getElementById('page-quiz');
+  let correct=0;
+  quiz.forEach((q,i)=>{if(quizAnswers[i]===q.a)correct++;});
+  const pct=Math.round((correct/45)*100);
+  let msg='Keep studying — you\'ll get there!';
+  if(pct>=90)msg='Outstanding! You nailed it! 🎉';
+  else if(pct>=75)msg='Great job! You know this well!';
+  else if(pct>=60)msg='Good effort! A bit more review and you\'ll ace it.';
+  const rc=pct>=75?'#2dd4bf':pct>=50?'#e9c46a':'#f87171';
+  el.innerHTML='<div class="results-wrap"><div class="results-hero"><div class="res-circle" style="--res-color:'+rc+';--res-pct:'+pct+'%"><div class="res-bg"></div><div class="res-inner"><div class="res-pct-txt">'+pct+'%</div><div class="res-label">Score</div></div></div><h2>'+msg+'</h2><p>You got <strong style="color:'+rc+'">'+correct+'</strong> out of 45 correct.</p></div><div class="res-stats"><div class="res-stat correct"><div class="rs-val">'+correct+'</div><div class="rs-label">Correct</div></div><div class="res-stat wrong"><div class="rs-val">45-'+correct+'</div><div class="rs-label">Wrong</div></div><div class="res-stat total"><div class="rs-val">45</div><div class="rs-label">Total</div></div></div><div id="qres-list"></div><div class="res-actions"><button class="btn btn-outline" onclick="retakeQuiz()">🔄 Retake Quiz</button><button class="btn btn-primary" onclick=\"switchPage(\x27answers\x27)\">🔑 Answer Key</button></div></div>';
+  document.getElementById('qres-list').innerHTML=quiz.map((q,i)=>{
+    const isC=quizAnswers[i]===q.a;
+    return '<div class="res-item"><div class="ri-top"><span class="ri-badge '+(isC?'correct':'wrong')+'">'+(isC?'✓ Correct':'✗ Wrong')+'</span><span class="ri-q">'+(i+1)+'. '+q.q+'</span></div><div class="ri-answers">'+q.o.map((opt,oi)=>{
+      let cls='';let dot='grey';
+      if(oi===q.a){cls='correct-ans';dot='green';}
+      else if(oi===quizAnswers[i]&&!isC){cls='wrong-pick';dot='red';}
+      return '<div class="ri-ans '+cls+'"><span class="ra-dot '+dot+'"></span>'+String.fromCharCode(65+oi)+'. '+opt+'</div>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+function retakeQuiz(){quizAnswers=new Array(45).fill(null);quizSubmitted=false;renderQuiz();}
+
+// ============ FINAL EXAM PAGE (50 questions) ============
+function renderExam(){
+  const el=document.getElementById('page-exam');
+  if(examSubmitted){renderExamResults();return}
+  const answered=examAnswers.filter(a=>a!==null).length;
+  const pct=Math.round((answered/50)*100);
+  el.innerHTML='<div class="sec-header"><div class="tag">Final Exam — Slides + Videos</div><h2>Final Exam</h2><p>50 questions combining slide content and video material. This is your comprehensive test.</p></div><div class="quiz-wrap"><div class="quiz-stats"><div class="quiz-stat"><div class="qs-val">50</div><div class="qs-label">Questions</div></div><div class="quiz-stat"><div class="qs-val" id="eans-count">'+answered+'</div><div class="qs-label">Answered</div></div><div class="quiz-stat"><div class="qs-val">Hard</div><div class="qs-label">Difficulty</div></div></div><div class="quiz-progress-wrap"><div class="quiz-progress-bar"><div class="quiz-progress-fill red" id="eprog" style="width:'+pct+'%"></div></div><div class="quiz-progress-label"><span>Progress</span><span id="eprog-lbl">'+pct+'%</span></div></div><div id="elist"></div><div class="quiz-nav"><span style="font-size:11px;color:var(--t4)">Showing all 50 questions</span><button class="btn btn-red" onclick="submitExam()">Submit Final Exam →</button></div></div>';
+  document.getElementById('elist').innerHTML=finalExam.map((q,i)=>'<div class="q-card"><div class="q-top"><div class="q-num red">'+(i+1)+'</div><div><div class="q-txt">'+q.q+'</div><div class="q-topic">'+q.topic+'</div></div></div><div class="q-options" id="eopts-'+i+'">'+q.o.map((opt,oi)=>'<div class="q-opt '+(examAnswers[i]===oi?'selected':'')+'" onclick="selExamAns('+i+','+oi+')"><div class="opt-circle"></div><div class="opt-label"><strong style="color:var(--t4);margin-right:5px">'+String.fromCharCode(65+oi)+'.</strong>'+opt+'</div></div>').join('')+'</div></div>').join('');
+}
+function selExamAns(qi,oi){
+  examAnswers[qi]=oi;
+  document.getElementById('eopts-'+qi).querySelectorAll('.q-opt').forEach((el,i)=>el.classList.toggle('selected',i===oi));
+  const ans=examAnswers.filter(a=>a!==null).length;
+  document.getElementById('eans-count').textContent=ans;
+  const p=Math.round((ans/50)*100);
+  document.getElementById('eprog').style.width=p+'%';
+  document.getElementById('eprog-lbl').textContent=p+'%';
+}
+function submitExam(){
+  const un=examAnswers.filter(a=>a===null).length;
+  if(un>0){alert('Please answer all questions. '+un+' remaining.');return}
+  examSubmitted=true;
+  renderExamResults();
+}
+function renderExamResults(){
+  const el=document.getElementById('page-exam');
+  let correct=0;
+  finalExam.forEach((q,i)=>{if(examAnswers[i]===q.a)correct++;});
+  const pct=Math.round((correct/50)*100);
+  let msg='Keep studying — you\'ll get there!';
+  if(pct>=90)msg='Outstanding! Exam master! 🎓';
+  else if(pct>=75)msg='Great job! Strong performance!';
+  else if(pct>=60)msg='Good effort! Review the missed topics.';
+  const rc=pct>=75?'#2dd4bf':pct>=50?'#e9c46a':'#f87171';
+  el.innerHTML='<div class="results-wrap"><div class="results-hero"><div class="res-circle" style="--res-color:'+rc+';--res-pct:'+pct+'%"><div class="res-bg"></div><div class="res-inner"><div class="res-pct-txt">'+pct+'%</div><div class="res-label">Score</div></div></div><h2>'+msg+'</h2><p>You got <strong style="color:'+rc+'">'+correct+'</strong> out of 50 correct.</p></div><div class="res-stats"><div class="res-stat correct"><div class="rs-val">'+correct+'</div><div class="rs-label">Correct</div></div><div class="res-stat wrong"><div class="rs-val">50-'+correct+'</div><div class="rs-label">Wrong</div></div><div class="res-stat total"><div class="rs-val">50</div><div class="rs-label">Total</div></div></div><div id="eres-list"></div><div class="res-actions"><button class="btn btn-outline" onclick="retakeExam()">🔄 Retake Exam</button><button class="btn btn-primary" onclick=\"switchPage(\x27answers\x27)\">🔑 Answer Key</button></div></div>';
+  document.getElementById('eres-list').innerHTML=finalExam.map((q,i)=>{
+    const isC=examAnswers[i]===q.a;
+    return '<div class="res-item"><div class="ri-top"><span class="ri-badge '+(isC?'correct':'wrong')+'">'+(isC?'✓ Correct':'✗ Wrong')+'</span><span class="ri-q">'+(i+1)+'. '+q.q+'</span></div><div class="ri-answers">'+q.o.map((opt,oi)=>{
+      let cls='';let dot='grey';
+      if(oi===q.a){cls='correct-ans';dot='green';}
+      else if(oi===examAnswers[i]&&!isC){cls='wrong-pick';dot='red';}
+      return '<div class="ri-ans '+cls+'"><span class="ra-dot '+dot+'"></span>'+String.fromCharCode(65+oi)+'. '+opt+'</div>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+function retakeExam(){examAnswers=new Array(50).fill(null);examSubmitted=false;renderExam();}
+
+// ============ ANSWER KEY PAGE ============
+function renderAnswers(){
+  const el=document.getElementById('page-answers');
+  el.innerHTML='<div class="key-wrap"><div class="key-header"><div class="tag">Answer Keys</div><h2>All Answers</h2><p>Keys for the Quiz, Final Exam, and every Video Mini Quiz.</p></div><div class="key-tabs" id="key-tabs"><button class="key-tab active" onclick=\"showKeySection(\x27quiz\x27,this)\">📝 Quiz (45q)</button><button class="key-tab" onclick=\"showKeySection(\x27exam\x27,this)\">📋 Final Exam (50q)</button><button class="key-tab" onclick=\"showKeySection(\x27mini\x27,this)\">🎥 Video Quizzes</button></div><div id="key-content"></div></div>';
+  showKeySection('quiz',document.querySelector('.key-tab.active'));
+}
+function showKeySection(type,btn){
+  document.querySelectorAll('.key-tab').forEach(t=>{t.classList.remove('active');t.classList.remove('red-tab');});
+  btn.classList.add('active');
+  if(type==='exam') btn.classList.add('red-tab');
+  const el=document.getElementById('key-content');
+  if(type==='quiz'){
+    el.innerHTML='<div class="key-grid">'+quiz.map((q,i)=>'<div class="key-card"><div class="kc-num">'+(i+1)+'.</div><div class="kc-ans">'+String.fromCharCode(65+q.a)+'</div><div class="kc-txt">'+q.o[q.a]+'</div></div>').join('')+'</div>';
+  } else if(type==='exam'){
+    el.innerHTML='<div class="key-grid">'+finalExam.map((q,i)=>'<div class="key-card"><div class="kc-num">'+(i+1)+'.</div><div class="kc-ans red">'+String.fromCharCode(65+q.a)+'</div><div class="kc-txt">'+q.o[q.a]+'</div></div>').join('')+'</div>';
+  } else {
+    // Mini quizzes grouped by week
+    const vidWeeks=[
+      {id:9,label:'Week 9 — Somatotypes & Physical Activity',color:'#c77dff'},
+      {id:10,label:'Week 10 — Physical Activity & Fitness',color:'#e9c46a'},
+      {id:11,label:'Week 11 — Eating Around Exercise',color:'#f4a261'},
+      {id:12,label:'Week 12 — The 6 Stages of Change',color:'#6a994e'},
+      {id:13,label:'Weeks 13–14 — Stress & Food',color:'#9b5de5'}
+    ];
+    let html='';
+    vidWeeks.forEach(vw=>{
+      const qs=videoData[vw.id].miniQuiz;
+      html+='<div class="key-section-title" style="color:'+vw.color+'">'+vw.label+' ('+qs.length+' questions)</div>';
+      html+='<div class="key-grid">';
+      qs.forEach((q,i)=>{
+        html+='<div class="key-card"><div class="kc-num">'+(i+1)+'.</div><div class="kc-ans">'+String.fromCharCode(65+q.a)+'</div><div class="kc-txt">'+q.o[q.a]+'</div></div>';
+      });
+      html+='</div>';
+    });
+    el.innerHTML=html;
+  }
+}
+
+// ============ INIT ============
+renderStudy();
+</script>
+</body>
+</html>
